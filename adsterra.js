@@ -10,7 +10,9 @@
   var UNITS = {
     desktop: { key: 'b438ca159fef3619cd01dd89663463be', width: 728, height: 90 },
     mobile:  { key: '7ba3e4b2562ec32fe469244d1c937d74', width: 320, height: 50 },
-    medium:  { key: '729c9fd7aa7322cef370e2d2f67a5788', width: 300, height: 250 }
+    medium:  { key: '729c9fd7aa7322cef370e2d2f67a5788', width: 300, height: 250 },
+    wide:    { key: '1e423ba61e8df2d60437276587320065', width: 468, height: 60 },
+    compact: { key: '7ba3e4b2562ec32fe469244d1c937d74', width: 320, height: 50 }
   };
 
   function adFrame(unit) {
@@ -45,6 +47,8 @@
     if (name === 'top') {
       if (window.innerWidth >= 768) unit = UNITS.desktop;
       else if (window.innerWidth >= 320) unit = UNITS.mobile;
+    } else if (name === 'middle') {
+      unit = window.innerWidth >= 520 ? UNITS.wide : (window.innerWidth >= 320 ? UNITS.compact : null);
     } else if (name === 'bottom' && window.innerWidth >= 300) {
       unit = UNITS.medium;
     }
